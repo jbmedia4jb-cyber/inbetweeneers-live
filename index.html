@@ -126,6 +126,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .side{position:sticky;top:16px}
   .sidetab,.scrim{display:none!important}
 }
+.glg{display:none}
+/* Wide screens: landscape layout, so all the games fit without scrolling */
+@media (min-width:1100px){
+  .wrap{max-width:1440px;grid-template-columns:minmax(0,1fr) 300px}
+  /* Top panel becomes one wide strip: clock | faces | returns, summary underneath */
+  .clock{grid-template-columns:minmax(200px,auto) minmax(0,1fr) minmax(260px,1fr);column-gap:22px;row-gap:8px;align-items:center}
+  .clock .c1{grid-column:1;grid-row:1}
+  .clock .c2{grid-column:1;grid-row:2;margin-top:0;flex-direction:column;gap:2px}
+  .clock .lights{grid-column:2;grid-row:1 / span 2}
+  .clock .ret{grid-column:3;grid-row:1 / span 2}
+  .clock .sum{grid-column:1 / -1;grid-row:3}
+  /* Games side by side: league headings drop away and each card shows its league instead */
+  .panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;padding:12px;align-items:start}
+  .panel .league{display:none}
+  .panel .games{display:contents}
+  .panel .game{background:rgba(255,255,255,.07);border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);padding:10px 14px 8px}
+  .panel .game.win{box-shadow:inset 0 0 0 1px rgba(47,208,122,.55)}
+  .panel .game.lose{box-shadow:inset 0 0 0 1px rgba(255,90,78,.55)}
+  .panel .game.draw{box-shadow:inset 0 0 0 1px rgba(255,191,58,.5)}
+  .glg{display:block;font:400 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:-2px}
+}
 
 /* Season table: "Who's lost us the most bets" */
 .side{--gimp-edge:#3c3f46;background:var(--paper);color:var(--ink);border-radius:6px;padding:14px 14px 12px;box-shadow:0 16px 36px -22px #000;display:grid;gap:10px;min-width:0}
@@ -360,14 +381,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     const keys = Object.keys(groups).sort((a,b) => (ORDER.indexOf(a)+1 || 99) - (ORDER.indexOf(b)+1 || 99));
     let n = 0;
     $("panel").innerHTML = keys.map(k => {
-      const head = `<div class="league">${esc(LEAGUES[k] || (k === "other" ? "Other leagues" : k))}</div>`;
+      const lgName = esc(LEAGUES[k] || (k === "other" ? "Other leagues" : k));
+      const head = `<div class="league">${lgName}</div>`;
       return head + `<ul class="games">` + groups[k].map(i => {
         const p = cfg.picks[i], d = `--d:${160 + (n++)*90}ms`;
-        if (!p.event) return `<li class="game reveal" style="${d}"><div class="gh">${face(p.who)}<span class="who">${esc(p.who)}</span><span class="odds">${esc(p.odds||"")}</span><span class="sp"></span><span class="st">${esc(p.ko||"")}</span></div>
+        if (!p.event) return `<li class="game reveal" style="${d}"><div class="glg">${lgName}</div><div class="gh">${face(p.who)}<span class="who">${esc(p.who)}</span><span class="odds">${esc(p.odds||"")}</span><span class="sp"></span><span class="st">${esc(p.ko||"")}</span></div>
           <div class="row ours"><span class="nm">${esc(p.team)}</span><span class="box"></span></div>
           <div class="row"><span class="nm">${p.away?"at ":"v "}${esc(p.opponent||"")}</span><span class="box"></span></div>
           ${p.fs?`<div class="fs">Not in the live feed. <a href="${esc(p.fs)}" target="_blank" rel="noopener">Flashscore ↗</a></div>`:""}</li>`;
         return `<li class="game reveal" data-k="${esc(p.event)}" style="${d}">
+          <div class="glg">${lgName}</div>
           <div class="gh">${face(p.who)}<span class="who">${esc(p.who)}</span><span class="odds">${esc(p.odds||"")}</span><span class="sp"></span><span class="stw"><span class="st">–</span></span></div>
           <div class="row"><span class="nm">${esc(p.team)}</span><span class="box"></span></div><div class="scorers"></div>
           <div class="row"><span class="nm"></span><span class="box"></span></div><div class="scorers"></div>
