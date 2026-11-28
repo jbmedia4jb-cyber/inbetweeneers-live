@@ -1,22 +1,22 @@
 {
-  "date": "2026-11-21",
+  "date": "2026-11-28",
   "accaPage": "https://claude.ai/artifact/EmE4QdFYEC6DfJrWAN7QBd",
   "stake": 25,
   "season": {
-    "note": "Season losses up to and including Sat 14 Nov",
+    "note": "Season losses up to and including Sat 21 Nov",
     "losses": {
       "JT": 11,
-      "Blacky": 8,
+      "Blacky": 9,
+      "Browns": 9,
       "Poisky": 8,
-      "Browns": 8,
-      "Coxy": 7
+      "Coxy": 8
     }
   },
   "picks": [
-    { "who": "Browns", "team": "Salford City", "odds": "1/1", "league": "eng.4", "event": "401881264", "espnTeam": "Salford City" },
-    { "who": "Poisky", "team": "Bournemouth", "odds": "10/11", "league": "eng.1", "event": "401879238", "espnTeam": "AFC Bournemouth" },
-    { "who": "Blacky", "team": "Aston Villa", "odds": "3/4", "league": "eng.1", "event": "401878756", "espnTeam": "Aston Villa" },
-    { "who": "Coxy", "team": "Grimsby Town", "odds": "8/15", "league": "eng.4", "event": "401881258", "espnTeam": "Grimsby Town" },
-    { "who": "JT", "team": "Tottenham Hotspur", "odds": "12/25", "league": "eng.1", "event": "401878754", "espnTeam": "Tottenham Hotspur" }
+    { "who": "Blacky", "team": "Wrexham", "odds": "23/20", "league": "eng.2", "event": "401880125", "espnTeam": "Wrexham" },
+    { "who": "Browns", "team": "Barnet", "odds": "8/11", "league": "eng.4", "event": "401881246", "espnTeam": "Barnet" },
+    { "who": "JT", "team": "West Brom", "odds": "13/20", "league": "eng.2", "event": "401880127", "espnTeam": "West Bromwich Albion" },
+    { "who": "Poisky", "team": "Leeds United", "odds": "9/20", "league": "eng.1", "event": "401879227", "espnTeam": "Leeds United" },
+    { "who": "Coxy", "team": "Stockport County", "odds": "4/11", "league": "eng.3", "event": "401880721", "espnTeam": "Stockport County" }
   ]
 }
