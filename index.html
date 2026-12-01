@@ -678,13 +678,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
         .map(x => x.kind === "red" ? `🟥 ${esc(surname(x.name))} ${esc(minute(x.clock))}` : goalLabel(x)).join(", ");
       setHTML(g.sc[k], sc);
     });
-    // What they need: only while the game is on and our team isn't winning.
-    let need = "", needCls = "need";
-    if (m.state === "in" && mood !== "win"){
-      const diff = m.them - m.us;
-      need = diff <= 0 ? "Need 1 goal to win" : `Need ${diff} to draw, ${diff + 1} to win`;
-      if (diff <= 0) needCls += " draw";
-    }
+    // The "what they need" label was dropped (the score already says it).
+    const need = "", needCls = "need";
     drawTimeline(g, m, played);
     drawComment(g, key, m);
     if (g.need.className !== needCls) g.need.className = needCls;
@@ -718,7 +713,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     setHTML($("goalrows"), all.slice(0, 2).map(x => {
       const {m, g} = x, hu = m.home;
       const hn = hu ? m.usShort : m.themShort, an = hu ? m.themShort : m.usShort;
-      const hs = hu ? m.us : m.them, as = hu ? m.them : m.us;
+      // Score at the moment this goal went in, not the score now.
+      const upTo = m.goals.filter(x => x.kind === "goal" && x.secs <= g.secs);
+      const usAt = upTo.filter(x => x.ours).length, themAt = upTo.length - usAt;
+      const hs = hu ? usAt : themAt, as = hu ? themAt : usAt;
       const isNew = !firstPaint && !seenGoals.has(x.id);
       const fx = g.ours === hu ? `<span class="sc">${esc(hn)} ${hs}</span> ${esc(an)} ${as}` : `${esc(hn)} ${hs} <span class="sc">${esc(an)} ${as}</span>`;
       return `<li class="gr${g.ours?" ours":""}${isNew?" new":""}"><span class="tag">Goal</span><span class="fx">${fx}</span><span class="by">${esc(surname(g.name))} (${esc(minute(g.clock))})</span></li>`;
