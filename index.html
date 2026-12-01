@@ -84,6 +84,22 @@ body{min-height:100vh;color:#fff;font:15px/1.35 var(--body);overflow-x:hidden;
 .game.void{opacity:.55}
 .fs{font-size:12px;color:var(--soft)} .fs a{color:#fff}
 
+/* Match timeline: 0-90 bar with goal dots and red cards */
+.tl{position:relative;height:16px;margin:2px 0 0}
+.tl[hidden]{display:none}
+.tl .trk{position:absolute;left:0;right:0;top:7px;height:3px;border-radius:2px;background:rgba(255,255,255,.18)}
+.tl .fil{position:absolute;left:0;top:7px;height:3px;border-radius:2px;background:rgba(255,255,255,.65);transition:width 1.2s var(--ease)}
+.tl .htm{position:absolute;left:50%;top:4px;width:1px;height:9px;background:rgba(255,255,255,.35)}
+.tl .mk{position:absolute;top:3px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;box-shadow:0 0 0 2px #15308f}
+.tl .mk.us{background:#2fd07a} .tl .mk.them{background:#ff5a4e}
+.tl .mk.red{top:2px;width:7px;height:12px;margin-left:-3.5px;border-radius:2px;background:#ff2d2d;box-shadow:0 0 0 1.5px #fff}
+@media (prefers-reduced-motion:no-preference){ .tl .mk.new{animation:popIn .45s cubic-bezier(.3,1.8,.5,1)} }
+/* Latest commentary line */
+.cline{font:400 12px/1.35 var(--body);color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cline:empty{display:none}
+.cline b{font:700 11px var(--mono);color:#fff;margin-right:5px}
+@media (prefers-reduced-motion:no-preference){ .cline.fresh{animation:needIn .45s var(--ease)} }
+
 /* Stats drawer */
 .toggle{justify-self:start;background:none;border:0;padding:4px 0;color:var(--soft);font:700 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .toggle::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s var(--ease)}
@@ -136,7 +152,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .clock .c2{grid-column:1;grid-row:2;margin-top:0;flex-direction:column;gap:2px}
   .clock .lights{grid-column:2;grid-row:1 / span 2}
   .clock .ret{grid-column:3;grid-row:1 / span 2}
-  .clock .sum{grid-column:1 / -1;grid-row:3}
+  .clock .sum{grid-column:1 / 3;grid-row:3}
+  .clock .chance{grid-column:3;grid-row:3}
   /* Games side by side: league headings drop away and each card shows its league instead */
   .panel{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;padding:12px;align-items:start}
   .panel .league{display:none}
@@ -199,6 +216,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .ret .amt small{font:600 13px var(--body);color:var(--grey);margin-right:4px}
 .ret .r2{font-size:12.5px;color:var(--grey)}
 .ret .r2 b{color:var(--ink)}
+/* Acca chance meter */
+.chance{display:grid;gap:5px;border-radius:6px;padding:9px 12px;background:#f3f5fb}
+.chance[hidden]{display:none}
+.chance .c1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.chance .lbl{font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.chance .lbl small{font:400 10px var(--body);letter-spacing:0;text-transform:none;margin-left:5px}
+.chance .pc{font:800 22px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--ink);transition:color .4s}
+.chance .bar{height:7px;border-radius:4px;background:#dfe4f0;overflow:hidden}
+.chance .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#e5461b,#f0c94a 50%,#16a35a);background-size:var(--bw,100%) 100%;transition:width 1s var(--ease)}
+.chance.up .pc{color:#13924c} .chance.down .pc{color:#d8231f}
+.chance.done .bar{display:none}
+@media (prefers-reduced-motion:no-preference){ .chance.up,.chance.down{animation:chFlash 1.6s ease-out} }
+@keyframes chFlash{20%{box-shadow:0 0 0 3px rgba(240,201,74,.9)}100%{box-shadow:0 0 0 0 rgba(240,201,74,0)}}
 .ret.on{background:#fff6d6;box-shadow:inset 0 0 0 1px #f0c94a}
 .ret.on .amt{color:#8a6400}
 .ret.risk .amt{color:var(--grey)}
@@ -324,6 +354,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <div class="c2"><span id="date"></span><span id="updated"></span></div>
     <ul class="lights" id="lights" aria-label="Acca tracker"></ul>
     <div class="ret" id="ret" hidden></div>
+    <div class="chance" id="chance" hidden></div>
     <div class="sum" id="summary">Loading scores…</div>
   </section>
   <section class="panel reveal" id="panel" aria-label="Live scores" style="--d:80ms"></section>
@@ -408,6 +439,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
           <div class="gh">${face(p.who)}<span class="who">${esc(p.who)}</span><span class="odds">${esc(p.odds||"")}</span><span class="sp"></span><span class="stw"><span class="st">–</span></span></div>
           <div class="row"><span class="nm">${esc(p.team)}</span><span class="box"></span></div><div class="scorers"></div>
           <div class="row"><span class="nm"></span><span class="box"></span></div><div class="scorers"></div>
+          <div class="tl" hidden><span class="trk"></span><span class="fil"></span><span class="htm"></span></div>
+          <div class="cline"></div>
           <div class="need" aria-live="polite"></div>
           <button class="toggle" type="button" hidden aria-expanded="false">Stats</button>
           <div class="drawer"><div class="dr-in"><div class="sgrid">
@@ -422,7 +455,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     $("panel").querySelectorAll(".game[data-k]").forEach(li => {
       const rows = li.querySelectorAll(".row"), sc = li.querySelectorAll(".scorers"), sh = li.querySelectorAll(".sh span"), ps = li.querySelectorAll(".poss > span");
       G[li.dataset.k] = { li, stw: li.querySelector(".stw"), rows, nm: [...rows].map(r => r.querySelector(".nm")), box: [...rows].map(r => r.querySelector(".box")),
-        sc, need: li.querySelector(".need"), toggle: li.querySelector(".toggle"), sh, pa: ps[0], pb: ps[2], bar: li.querySelector(".pbar i"), poss: li.querySelector(".poss"), srs: li.querySelector(".srs"), evs: li.querySelector(".evs") };
+        sc, need: li.querySelector(".need"), toggle: li.querySelector(".toggle"), sh, pa: ps[0], pb: ps[2], bar: li.querySelector(".pbar i"), poss: li.querySelector(".poss"), srs: li.querySelector(".srs"), evs: li.querySelector(".evs"),
+        tl: li.querySelector(".tl"), fil: li.querySelector(".tl .fil"), cline: li.querySelector(".cline") };
     });
     $("lights").innerHTML = cfg.picks.map((p, i) => `<li class="lt" title="${esc(p.who)}: ${esc(p.team)}"><span class="bulb">${face(p.who)}</span><span class="nm">${esc(p.who)}</span></li>`).join("");
     buildSide();
@@ -567,6 +601,65 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     setTimeout(() => box.classList.remove("scored"), 3300);
   }
 
+  // Minute the game is at (rough is fine): 45 at half-time, 90 at full time.
+  function gameMinute(m){
+    if (m.state === "post") return 90;
+    if (isHT(m)) return 45;
+    const d = parseInt(m.detail, 10);
+    return !isNaN(d) ? d : Math.round((m.clockSecs || 0) / 60);
+  }
+  function drawTimeline(g, m, played){
+    if (!g.tl) return;
+    g.tl.hidden = !played;
+    if (!played) return;
+    const w = Math.min(100, gameMinute(m) / 90 * 100).toFixed(1) + "%";
+    if (g.fil.style.width !== w) g.fil.style.width = w;
+    const evs = m.goals.filter(x => x.kind === "goal" || x.kind === "red");
+    const id = x => x.kind + x.ours + x.secs;
+    const sig = evs.map(id).join("|");
+    if (g.tl.dataset.sig === sig) return;
+    const had = new Set((g.tl.dataset.sig || "").split("|"));
+    const first = g.tl.dataset.sig == null;
+    g.tl.dataset.sig = sig;
+    g.tl.querySelectorAll(".mk").forEach(e => e.remove());
+    evs.forEach(x => {
+      const mins = x.secs ? x.secs / 60 : parseInt(x.clock, 10) || 0;
+      const el = document.createElement("span");
+      el.className = "mk " + (x.kind === "red" ? "red" : x.ours ? "us" : "them") + (!first && !had.has(id(x)) ? " new" : "");
+      el.style.left = Math.min(100, mins / 90 * 100).toFixed(1) + "%";
+      el.title = `${minute(x.clock)}' ${x.kind === "red" ? "Red card" : "Goal"}: ${x.name}`;
+      g.tl.appendChild(el);
+    });
+  }
+  // Latest line of match commentary (fetched every 30s for games in play).
+  const COMM = {};
+  function drawComment(g, key, m){
+    if (!g.cline) return;
+    const c = COMM[key];
+    const html = c && (m.state === "in" || m.state === "post") ? `<b>${esc(c.t)}</b>${esc(c.text)}` : "";
+    if (g.cline.innerHTML !== html){
+      g.cline.innerHTML = html;
+      g.cline.classList.remove("fresh"); void g.cline.offsetWidth; if (html) g.cline.classList.add("fresh");
+    }
+  }
+  let commAt = 0;
+  async function fetchComments(results){
+    if (Date.now() - commAt < 29000) return false;
+    commAt = Date.now();
+    await Promise.allSettled(cfg.picks.map(async (p, i) => {
+      const m = results[i];
+      if (!p.event || !m) return;
+      if (!(m.state === "in" || (m.state === "post" && !COMM[p.event]))) return;
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${p.league}/summary?event=${p.event}`, {cache:"no-store"});
+      if (!r.ok) return;
+      const j = await r.json();
+      const list = (j.commentary || []).filter(x => x.text && x.time && x.time.displayValue);
+      const last = list[list.length - 1];
+      if (last) COMM[p.event] = { t: last.time.displayValue, text: last.text };
+    }));
+    return true;
+  }
+
   function updateGame(key, m, ch){
     const g = G[key]; if (!g) return;
     const mood = moodOf(m), played = m && (m.state === "in" || m.state === "post");
@@ -592,6 +685,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       need = diff <= 0 ? "Need 1 goal to win" : `Need ${diff} to draw, ${diff + 1} to win`;
       if (diff <= 0) needCls += " draw";
     }
+    drawTimeline(g, m, played);
+    drawComment(g, key, m);
     if (g.need.className !== needCls) g.need.className = needCls;
     if (g.need.textContent !== need) g.need.textContent = need;
     g.toggle.hidden = !played;
@@ -693,6 +788,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     $("hud").classList.toggle("oncourse", !!allWin && !lostFinal);
     setHTML($("summary"), summary + (verdict ? ` · <span class="v ${vclass}">${esc(verdict)}</span>` : ""));
     renderReturns(results, {started, finished, tracked, lostFinal, allWin});
+    try { renderChance(results, {started, finished, tracked, lostFinal, allWin}); } catch(_){}
     if (!firstPaint && pops.length) roar(pops.some(x => x.ours));
     // Heads pop up on goals; full-time moments show once per new outcome.
     pops.forEach(x => popQueue.push(x)); nextPop();
@@ -701,6 +797,48 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     else if (!landedShown && tracked && finished === tracked && allWin && !lostFinal){ landedShown = true; showBanner(cfg.picks.map(p => p.who), true); faceRain(); }
     tickClocks();
     if (firstPaint){ firstPaint = false; setTimeout(() => $("wrap").classList.remove("intro"), 2000); }
+  }
+
+  // ---- Acca chance: a rough Poisson model seeded from the bet365 odds ----
+  const LAMBDA = 2.6; // typical goals per 90 minutes
+  const pois = (k, l) => { let p = Math.exp(-l); for (let i = 1; i <= k; i++) p *= l / i; return p; };
+  function winProb(lead, lUs, lThem){ // chance the final lead is above 0, given goals still to come
+    let p = 0;
+    for (let a = 0; a <= 10; a++){ const pa = pois(a, lUs);
+      for (let b = 0; b <= 10; b++){ if (lead + a - b > 0) p += pa * pois(b, lThem); } }
+    return Math.min(1, p);
+  }
+  const shareCache = {};
+  function shareFor(p0){ // our share of the expected goals that matches the pre-match price
+    const k = p0.toFixed(4); if (shareCache[k] != null) return shareCache[k];
+    let lo = 0.02, hi = 0.98;
+    for (let i = 0; i < 40; i++){ const mid = (lo + hi) / 2; if (winProb(0, LAMBDA*mid, LAMBDA*(1-mid)) < p0) lo = mid; else hi = mid; }
+    return shareCache[k] = (lo + hi) / 2;
+  }
+  function legChance(p, m){
+    const d = decOdds(p.odds); if (!d) return null;
+    if (m && m.state === "void") return 1;
+    if (m && m.state === "post") return m.us > m.them ? 1 : 0;
+    const p0 = Math.min(0.97, (1 / d) / 1.05); // take the bookies' margin off
+    if (!m || m.state === "pre") return p0;
+    const sh = shareFor(p0), left = Math.max(0.015, (90 - gameMinute(m)) / 90);
+    return winProb(m.us - m.them, LAMBDA * sh * left, LAMBDA * (1 - sh) * left);
+  }
+  let chanceShown = null;
+  function renderChance(results, s){
+    const el = $("chance");
+    let pr = 1;
+    for (let i = 0; i < cfg.picks.length; i++){ const c = legChance(cfg.picks[i], results[i]); if (c == null){ el.hidden = true; return; } pr *= c; }
+    const pct = s.lostFinal ? 0 : pr * 100;
+    const txt = pct === 0 ? "❌ 0%" : pct >= 99.95 ? "✅ 100%" : pct < 0.1 ? "<0.1%" : pct < 10 ? pct.toFixed(1) + "%" : Math.round(pct) + "%";
+    const done = s.lostFinal || (s.tracked && s.finished === s.tracked);
+    el.hidden = false;
+    const prev = chanceShown; chanceShown = pct;
+    const dir = prev == null || Math.abs(pct - prev) < 0.5 ? "" : pct > prev ? "up" : "down";
+    const frac = Math.max(0.01, Math.min(1, pct / 100));
+    setHTML(el, `<div class="c1"><span class="lbl">Acca chance<small>rough guess</small></span><span class="pc">${txt}</span></div><div class="bar"><i style="width:${(frac*100).toFixed(1)}%;--bw:${(100/frac).toFixed(0)}%"></i></div>`);
+    el.className = "chance" + (done ? " done" : "");
+    if (dir){ void el.offsetWidth; el.classList.add(dir); }
   }
 
   // ---- Live returns ----
@@ -894,6 +1032,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       });
       lastOk = Date.now();
       render(results);
+      fetchComments(results).then(got => { if (got) cfg.picks.forEach((p, i) => { const g = G[p.event]; if (g && results[i]) drawComment(g, p.event, results[i]); }); }).catch(() => {});
       const err = $("err"); if (err) err.remove();
     } catch(e){
       if (!$("err")) $("panel").insertAdjacentHTML("beforebegin", `<div class="err" id="err">Couldn't reach the live scores just now. Trying again in 15 seconds. Meanwhile: <a href="${BACKUP}" target="_blank" rel="noopener">BBC live scores ↗</a></div>`);
