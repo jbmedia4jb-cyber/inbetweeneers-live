@@ -166,24 +166,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .lr.risk.draw .plus{background:#e3a300}
 .lr.final .plus{background:var(--ink)}
 .side .note{font-size:11px;color:var(--grey);line-height:1.4}
-/* Around the grounds: every other game today */
-.others{display:grid;gap:8px;border-top:1px solid #e3e7f1;padding-top:12px;margin-top:2px}
-.olist{display:grid;gap:8px}
-@media (min-width:900px){ .olist{max-height:calc(100vh - 420px);min-height:180px;overflow:auto;padding-right:4px} }
-.olg{font:800 10px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin:2px 0 3px}
-.orow{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr) 40px;align-items:center;gap:6px;padding:5px 6px;border-radius:4px;font-size:12.5px}
-.orow:nth-child(even){background:#f3f5fb}
-.orow .h{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.orow .a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.orow .w{font-weight:800}
-.orow .sc{text-align:center;font:800 13px var(--mono);background:var(--ink);color:#fff;border-radius:3px;padding:2px 0}
-.orow.pre .sc{background:#e3e7f1;color:var(--grey);font-size:11px}
-.orow.post .sc{background:#5d6478}
-.orow .mn{font:700 10.5px var(--mono);color:var(--grey);text-align:right;white-space:nowrap}
-.orow.in .mn{color:var(--red)}
-.orow.flash{animation:oFlash 2.4s ease-out}
-@keyframes oFlash{0%,30%{background:#ffe48a}100%{background:transparent}}
-@media (prefers-reduced-motion: reduce){ .orow.flash{animation:none;background:#ffe48a} }
+/* Around the grounds: second ticker with every other game's score */
+.oticker{height:24px;display:flex;align-items:center;overflow:hidden;background:var(--ink);color:#fff;touch-action:pan-y;position:relative}
+.oticker[hidden]{display:none}
+.olab{position:absolute;left:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;padding:0 10px;background:var(--orange);color:#fff;font:800 10px var(--body);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:8px 0 12px -4px var(--ink)}
+.otrack{display:flex;align-items:center;white-space:nowrap;padding-left:150px;font:700 12px var(--body);font-stretch:82%;text-transform:uppercase}
+.oti{margin-right:26px}
+.oti .lg{color:#9fb0e6;font-size:10px;letter-spacing:.08em;margin-right:6px}
+.oti .s{font-family:var(--mono);color:#ffd447;margin:0 4px}
+.oti.pre .s{color:#9fb0e6}
+.oti .m{color:#ff8d84;font-size:10px;margin-left:5px}
+.oti.post .m{color:#9fb0e6}
+@media (prefers-reduced-motion:no-preference){ .otrack{animation:scroll var(--dur,90s) linear infinite} .oticker:hover .otrack{animation-play-state:paused} }
 /* Phone: slide-in drawer from the right edge */
 @media (max-width:899px){
   .side{position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top,0px));right:0;width:min(300px,86vw);max-height:calc(100vh - var(--bottom,90px) - 24px);overflow:auto;border-radius:8px 0 0 8px;transform:translateX(104%);transition:transform .45s var(--ease);box-shadow:-12px 0 40px -12px rgba(0,0,0,.6)}
@@ -341,19 +335,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     <div><h2>Who's lost us the most bets</h2><div class="sub" id="sideSub">Season so far · live</div></div>
     <ol class="lost" id="lost"></ol>
     <div class="note">Red +1 = that pick is losing right now; amber = drawing (a draw loses the bet too). It turns black at full time.</div>
-    <div class="others" id="others" hidden>
-      <div><h2>Around the grounds</h2><div class="sub">Every other English game today · live</div></div>
-      <div class="olist" id="olist"></div>
-    </div>
   </aside>
 </div>
-<button class="sidetab" id="sidetab" type="button" hidden aria-controls="side" aria-expanded="false"><span class="dot" aria-hidden="true"></span>Table &amp; scores</button>
+<button class="sidetab" id="sidetab" type="button" hidden aria-controls="side" aria-expanded="false"><span class="dot" aria-hidden="true"></span>Table</button>
 <div class="scrim" id="scrim" hidden></div>
 <div class="pop" id="pop" aria-live="polite"></div>
 <div class="ftban" id="ftban" aria-live="polite"></div>
 <div class="bottom" id="bottom">
   <ul class="goalrows" id="goalrows" aria-label="Latest goals"></ul>
   <div class="ticker" id="tickerBox" aria-hidden="true"><div class="track" id="ticker"><span class="ti">Loading scores…</span></div></div>
+  <div class="oticker" id="oticker" hidden aria-label="Other scores"><span class="olab">Around the grounds</span><div class="otrack" id="otrack"></div></div>
 </div>
 <script>
 (function(){
@@ -844,36 +835,48 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   }
 
   // Around the grounds: every other game in today's English feeds, grouped by league.
-  const oPrev = {};
+  let oSig = "";
+  const LG_SHORT = {"eng.1":"PL","eng.2":"Champ","eng.3":"L1","eng.4":"L2","eng.5":"NL","eng.fa":"FA Cup","eng.league_cup":"Lge Cup","eng.trophy":"Trophy"};
   function renderOthers(boards){
     const mine = new Set(cfg.picks.map(p => String(p.event)));
-    let html = "", n = 0;
+    const items = [];
     for (const lg of ORDER) {
       const evs = ((boards[lg] && boards[lg].events) || []).filter(e => !mine.has(String(e.id)))
         .sort((a,b) => new Date(a.date) - new Date(b.date));
-      if (!evs.length) continue;
-      html += `<div><div class="olg">${esc(LEAGUES[lg])}</div>`;
       for (const ev of evs) {
         const c = ev.competitions[0], st = (c.status || ev.status).type;
         const h = c.competitors.find(x => x.homeAway === "home") || c.competitors[0];
         const a = c.competitors.find(x => x !== h);
         const nm = t => esc(t.team.shortDisplayName || t.team.displayName);
         const state = /POSTPON|CANCEL|ABANDON/i.test(st.name||"") ? "void" : st.state;
-        const score = state === "pre" ? new Date(ev.date).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
-                    : state === "void" ? "P–P" : `${h.score}-${a.score}`;
-        const mn = state === "in" ? (st.shortDetail || (c.status||ev.status).displayClock || "") : state === "post" ? "FT" : state === "void" ? "OFF" : "";
-        const sig = `${h.score}-${a.score}`;
-        const flash = state === "in" && oPrev[ev.id] && oPrev[ev.id] !== sig;
-        oPrev[ev.id] = sig;
-        const hw = state === "post" && h.winner ? " w" : "", aw = state === "post" && a.winner ? " w" : "";
-        html += `<div class="orow ${state}${flash ? " flash" : ""}"><span class="h${hw}">${nm(h)}</span><span class="sc">${esc(score)}</span><span class="a${aw}">${nm(a)}</span><span class="mn">${esc(mn.replace(/^HT$|^Halftime$/i,"HT").replace(/^FT$|^Full Time$/i,"FT"))}</span></div>`;
-        n++;
+        const score = state === "pre" ? "v" : state === "void" ? "P-P" : `${h.score}-${a.score}`;
+        let mn = state === "pre" ? new Date(ev.date).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})
+               : state === "post" ? "FT" : state === "in" ? (/HALFTIME/i.test(st.name||"") || /^half ?time$/i.test(st.description||"") ? "HT" : ((c.status||ev.status).displayClock || "")) : "";
+        items.push(`<span class="oti ${state}"><span class="lg">${LG_SHORT[lg]||""}</span>${nm(h)}<span class="s">${esc(score)}</span>${nm(a)}<span class="m">${esc(mn)}</span></span>`);
       }
-      html += `</div>`;
     }
-    $("others").hidden = !n;
-    $("olist").innerHTML = html;
-    if (n) { $("side").hidden = false; $("sidetab").hidden = false; }
+    const html = items.join("");
+    $("oticker").hidden = !items.length;
+    const t = $("otrack"), spans = t.children;
+    // Same games as last time: swap the scores in place so the ticker keeps scrolling smoothly.
+    if (oSig && spans.length === items.length * 2) {
+      const tmp = document.createElement("div"); tmp.innerHTML = html;
+      [...tmp.children].forEach((el, i) => {
+        for (const sp of [spans[i], spans[i + items.length]]) {
+          if (sp.innerHTML !== el.innerHTML) { sp.innerHTML = el.innerHTML; sp.className = el.className; }
+        }
+      });
+      oSig = html;
+      return;
+    }
+    if (html !== oSig) {
+      oSig = html;
+      t.innerHTML = html + html;
+      requestAnimationFrame(() => {
+        t.style.setProperty("--dur", Math.max(25, Math.round(t.scrollWidth / 2 / 45)) + "s");
+        document.body.style.setProperty("--bottom", ($("bottom").offsetHeight + 16) + "px");
+      });
+    }
   }
 
   async function tick(){
