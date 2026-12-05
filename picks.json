@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-05",
   "accaPage": "https://claude.ai/artifact/EmE4QdFYEC6DfJrWAN7QBd",
   "stake": 25,
   "season": {
-    "note": "Season losses up to and including Sat 28 Nov",
+    "note": "Season losses up to and including Tue 1 Dec",
     "losses": {
-      "JT": 11,
+      "JT": 12,
       "Browns": 10,
       "Blacky": 9,
       "Coxy": 9,
@@ -14,44 +14,44 @@
   },
   "picks": [
     {
-      "who": "JT",
-      "team": "Leicester City",
-      "odds": "3/4",
-      "league": "eng.3",
-      "event": "401880714",
-      "espnTeam": "Leicester City"
-    },
-    {
-      "who": "Blacky",
-      "team": "Coventry City",
-      "odds": "27/20",
-      "league": "eng.1",
-      "event": "401879221",
-      "espnTeam": "Coventry City"
-    },
-    {
       "who": "Poisky",
-      "team": "Gillingham",
-      "odds": "19/20",
-      "league": "eng.4",
-      "event": "401881235",
-      "espnTeam": "Gillingham"
+      "team": "West Brom",
+      "odds": "6/5",
+      "league": "eng.2",
+      "event": "401880117",
+      "espnTeam": "West Bromwich Albion"
     },
     {
       "who": "Browns",
-      "team": "Barnet",
-      "odds": "8/13",
-      "league": "eng.4",
-      "event": "401881239",
-      "espnTeam": "Barnet"
+      "team": "Mansfield Town",
+      "odds": "21/20",
+      "league": "eng.fa",
+      "event": "401933790",
+      "espnTeam": "Mansfield Town"
     },
     {
       "who": "Coxy",
       "team": "Grimsby Town",
-      "odds": "4/7",
-      "league": "eng.4",
-      "event": "401881234",
+      "odds": "17/20",
+      "league": "eng.fa",
+      "event": "401933797",
       "espnTeam": "Grimsby Town"
+    },
+    {
+      "who": "Blacky",
+      "team": "Cardiff City",
+      "odds": "3/4",
+      "league": "eng.2",
+      "event": "401880121",
+      "espnTeam": "Cardiff City"
+    },
+    {
+      "who": "JT",
+      "team": "Manchester United",
+      "odds": "4/7",
+      "league": "eng.1",
+      "event": "401879210",
+      "espnTeam": "Manchester United"
     }
   ]
 }
