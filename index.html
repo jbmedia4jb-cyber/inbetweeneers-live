@@ -538,7 +538,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       const lab = (e.periodLabel && e.periodLabel.value) || (e.statusComment && e.statusComment.value) || "";
       const ht = /^HT$/i.test(lab), off = /postpon|cancel|abandon/i.test(e.status + " " + lab);
       const state = off ? "post" : e.status === "PreEvent" ? "pre" : e.status === "PostEvent" ? "post" : "in";
-      const base = parseInt(lab, 10) || 0;
+      // This feed only reports the minute of the last goal, so estimate the clock from kick-off (15 min break + stoppage).
+      let base = parseInt(lab, 10) || 0, est = lab;
+      if (state === "in" && !ht){
+        const el = Math.floor((Date.now() - new Date(e.startDateTime)) / 60000);
+        const guess = el <= 45 ? Math.max(1, el) : el < 63 ? 45 : Math.min(90, el - 18);
+        base = Math.max(base, guess); est = base + "'";
+      }
       const side = (t, ha) => ({ homeAway: ha, score: String(t.score == null ? 0 : t.score), team: { id: t.id, displayName: t.fullName, shortDisplayName: t.shortName || t.fullName } });
       const details = [];
       [e.home, e.away].forEach(t => (t.actions || []).forEach(a => (a.actions || []).forEach(x => {
@@ -550,11 +556,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       })));
       events.push({ id: e.id, date: e.startDateTime, competitions: [{
         competitors: [side(e.home, "home"), side(e.away, "away")], details,
-        status: { clock: mins(lab) * 60, period: state === "pre" ? 0 : (ht || base <= 45) ? 1 : 2,
+        status: { clock: (state === "in" && !ht ? base : mins(lab)) * 60, period: state === "pre" ? 0 : (ht || base <= 45) ? 1 : 2,
           type: { state, completed: state === "post" && !off,
             name: off ? "STATUS_POSTPONED" : ht ? "STATUS_HALFTIME" : state === "post" ? "STATUS_FULL_TIME" : state === "pre" ? "STATUS_SCHEDULED" : "STATUS_IN_PROGRESS",
             description: off ? "Postponed" : ht ? "Halftime" : state === "post" ? "Full Time" : state === "pre" ? "Scheduled" : "In Progress",
-            shortDetail: off ? "Off" : ht ? "HT" : state === "post" ? "FT" : lab } } }] });
+            shortDetail: off ? "Off" : ht ? "HT" : state === "post" ? "FT" : est } } }] });
     })));
     return { events };
   }
