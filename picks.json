@@ -3,13 +3,13 @@
   "accaPage": "https://claude.ai/artifact/EmE4QdFYEC6DfJrWAN7QBd",
   "stake": 40,
   "season": {
-    "note": "Season losses up to and including Sat 5 Dec",
+    "note": "Season losses up to and including Tue 8 Dec",
     "losses": {
-      "JT": 12,
+      "JT": 13,
       "Browns": 10,
       "Blacky": 9,
-      "Coxy": 9,
-      "Poisky": 8
+      "Coxy": 10,
+      "Poisky": 9
     }
   },
   "picks": [
