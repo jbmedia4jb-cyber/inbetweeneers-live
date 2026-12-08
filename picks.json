@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-08",
   "accaPage": "https://claude.ai/artifact/EmE4QdFYEC6DfJrWAN7QBd",
   "stake": 40,
   "season": {
@@ -14,44 +14,44 @@
   },
   "picks": [
     {
-      "who": "Poisky",
-      "team": "West Brom",
-      "odds": "6/5",
-      "league": "eng.2",
-      "event": "401880117",
-      "espnTeam": "West Bromwich Albion"
-    },
-    {
-      "who": "Browns",
-      "team": "Mansfield Town",
-      "odds": "21/20",
-      "league": "eng.fa",
-      "event": "401933790",
-      "espnTeam": "Mansfield Town"
-    },
-    {
-      "who": "Coxy",
-      "team": "Grimsby Town",
-      "odds": "17/20",
-      "league": "eng.fa",
-      "event": "401933797",
-      "espnTeam": "Grimsby Town"
-    },
-    {
       "who": "Blacky",
-      "team": "Cardiff City",
-      "odds": "3/4",
+      "team": "Wolves",
+      "odds": "11/10",
       "league": "eng.2",
-      "event": "401880121",
-      "espnTeam": "Cardiff City"
+      "event": "401880109",
+      "espnTeam": "Wolverhampton Wanderers"
     },
     {
       "who": "JT",
       "team": "Manchester United",
-      "odds": "4/7",
-      "league": "eng.1",
-      "event": "401879210",
+      "odds": "1/1",
+      "league": "uefa.champions",
+      "event": "401915371",
       "espnTeam": "Manchester United"
+    },
+    {
+      "who": "Browns",
+      "team": "Truro City",
+      "odds": "13/20",
+      "ko": "7:45pm",
+      "away": true,
+      "opponent": "Maidenhead Utd"
+    },
+    {
+      "who": "Coxy",
+      "team": "Swansea City",
+      "odds": "3/5",
+      "league": "eng.2",
+      "event": "401880108",
+      "espnTeam": "Swansea City"
+    },
+    {
+      "who": "Poisky",
+      "team": "West Brom",
+      "odds": "8/15",
+      "league": "eng.2",
+      "event": "401880107",
+      "espnTeam": "West Bromwich Albion"
     }
   ]
 }

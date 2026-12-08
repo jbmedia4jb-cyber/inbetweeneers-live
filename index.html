@@ -382,7 +382,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 (function(){
   const POLL_MS = 15000;
   const BACKUP = "https://www.bbc.co.uk/sport/football/scores-fixtures";
-  const LEAGUES = {"eng.1":"Premier League","eng.2":"Championship","eng.3":"League One","eng.4":"League Two","eng.5":"National League","eng.fa":"FA Cup","eng.league_cup":"League Cup","eng.trophy":"EFL Trophy"};
+  const LEAGUES = {"uefa.champions":"Champions League","eng.1":"Premier League","eng.2":"Championship","eng.3":"League One","eng.4":"League Two","eng.5":"National League","eng.fa":"FA Cup","eng.league_cup":"League Cup","eng.trophy":"EFL Trophy"};
   const ORDER = ["eng.1","eng.2","eng.3","eng.4","eng.5","eng.fa","eng.league_cup","eng.trophy"];
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
