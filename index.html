@@ -607,7 +607,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       us: ours ? +ours.score : 0, them: them ? +them.score : 0,
       home: ours ? ours.homeAway === "home" : true,
       colour: ours ? teamColour(ours.team) : "",
-      start: new Date(ev.date), goals, stats
+      start: new Date(ev.date), goals, stats,
+      usId: ours ? String(ours.team.id) : "", themId: them ? String(them.team.id) : ""
     };
   }
 
@@ -672,6 +673,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   }
   // Latest line of match commentary (fetched every 30s for games in play).
   const COMM = {};
+  const XTRA = {}; // event id -> { teamId: { statName: number } }, from the match summary feed
   function drawComment(g, key, m){
     if (!g.cline) return;
     const c = COMM[key];
@@ -688,15 +690,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     await Promise.allSettled(cfg.picks.map(async (p, i) => {
       const m = results[i];
       if (!p.event || !m || String(p.league).startsWith("bbc:")) return;
-      if (!(m.state === "in" || (m.state === "post" && !COMM[p.event]))) return;
+      if (!(m.state === "in" || (m.state === "post" && !(COMM[p.event] && XTRA[p.event])))) return;
       const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${p.league}/summary?event=${p.event}`, {cache:"no-store"});
       if (!r.ok) return;
       const j = await r.json();
       const list = (j.commentary || []).filter(x => x.text && x.time && x.time.displayValue);
       const last = list[list.length - 1];
       if (last) COMM[p.event] = { t: last.time.displayValue, text: last.text };
+      const teams = (j.boxscore && j.boxscore.teams) || [];
+      if (teams.length){
+        const x = {};
+        teams.forEach(t => { const o = {}; (t.statistics || []).forEach(st => { const v = parseFloat(st.displayValue); if (!isNaN(v)) o[st.name] = v; }); if (t.team) x[String(t.team.id)] = o; });
+        XTRA[p.event] = x;
+      }
     }));
     return true;
+  }
+
+  // Extra rows for the STATS drop-down. Only shown once the summary feed has supplied them.
+  function extraStats(key, m, pair){
+    const x = XTRA[key]; if (!x) return "";
+    const a = x[m.usId], b = x[m.themId]; if (!a || !b) return "";
+    const n = k => t => t[k] == null ? null : t[k];
+    const row = (label, fn) => pair(label, fn(a), fn(b));
+    const pass = t => t.totalPasses == null ? null : `${t.totalPasses} <small>(${t.totalPasses ? Math.round((t.accuratePasses || 0) / t.totalPasses * 100) : 0}%)</small>`;
+    const of = (won, tot) => t => t[tot] == null ? null : `${t[won] ?? 0}<small>/${t[tot]}</small>`;
+    return row("Fouls", n("foulsCommitted")) + row("Offsides", n("offsides")) + row("Saves", n("saves"))
+      + row("Blocked shots", n("blockedShots")) + row("Passes (accuracy)", pass)
+      + row("Tackles won", of("effectiveTackles", "totalTackles")) + row("Crosses", of("accurateCrosses", "totalCrosses"));
   }
 
   function updateGame(key, m, ch){
@@ -737,7 +758,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     const pair = (label, a, b) => a == null || b == null ? "" : `<div class="sr"><span class="a">${a}</span><span class="l">${label}</span><span class="b">${b}</span></div>`;
     const shots = k => sx.shots[k] == null ? null : `${sx.shots[k]} <small>(${sx.onT[k] ?? 0})</small>`;
     setHTML(g.srs, pair("Shots (on target)", shots(0), shots(1)) + pair("Corners", sx.corners[0], sx.corners[1])
-      + pair("🟨 Yellow", sx.yellow[0], sx.yellow[1]) + (sx.red[0] || sx.red[1] ? pair("🟥 Red", sx.red[0], sx.red[1]) : ""));
+      + pair("🟨 Yellow", sx.yellow[0], sx.yellow[1]) + (sx.red[0] || sx.red[1] ? pair("🟥 Red", sx.red[0], sx.red[1]) : "") + extraStats(key, m, pair));
     const icon = {goal:"⚽", yellow:"🟨", red:"🟥"};
     setHTML(g.evs, m.goals.map(x => `<span class="ev${x.ours?" us":""}"><b>${esc(x.clock)}</b> ${icon[x.kind]} ${esc(x.name)}</span>`).join(""));
   }
