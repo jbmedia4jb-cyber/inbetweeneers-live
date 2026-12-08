@@ -382,7 +382,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 (function(){
   const POLL_MS = 15000;
   const BACKUP = "https://www.bbc.co.uk/sport/football/scores-fixtures";
-  const LEAGUES = {"uefa.champions":"Champions League","eng.1":"Premier League","eng.2":"Championship","eng.3":"League One","eng.4":"League Two","eng.5":"National League","eng.fa":"FA Cup","eng.league_cup":"League Cup","eng.trophy":"EFL Trophy"};
+  const LEAGUES = {"uefa.champions":"Champions League","bbc:national-league-south":"National League South","eng.1":"Premier League","eng.2":"Championship","eng.3":"League One","eng.4":"League Two","eng.5":"National League","eng.fa":"FA Cup","eng.league_cup":"League Cup","eng.trophy":"EFL Trophy"};
   const ORDER = ["eng.1","eng.2","eng.3","eng.4","eng.5","eng.fa","eng.league_cup","eng.trophy"];
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -526,7 +526,40 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   $("scrim").addEventListener("click", () => setSide(false));
   document.addEventListener("keydown", e => { if (e.key === "Escape") setSide(false); });
 
+  // BBC Sport feed for leagues ESPN doesn't cover (league code "bbc:<tournament>").
+  // It's reshaped to look like an ESPN scoreboard so the rest of the page works unchanged.
+  async function fetchBBC(slug){
+    const d = cfg.date;
+    const r = await fetch(`https://web-cdn.api.bbci.co.uk/wc-poll-data/container/sport-data-scores-fixtures?selectedEndDate=${d}&selectedStartDate=${d}&todayDate=${d}&urn=${encodeURIComponent("urn:bbc:sportsdata:football:tournament:" + slug)}&useSdApi=false`, {cache:"no-store"});
+    if (!r.ok) throw new Error("bbc:" + slug);
+    const j = await r.json(), events = [];
+    const mins = v => { const m = /(\d+)'?(?:\+(\d+))?/.exec(v || ""); return m ? (+m[1]) + (+m[2] || 0) : 0; };
+    (j.eventGroups || []).forEach(g => (g.secondaryGroups || []).forEach(sg => (sg.events || []).forEach(e => {
+      const lab = (e.periodLabel && e.periodLabel.value) || (e.statusComment && e.statusComment.value) || "";
+      const ht = /^HT$/i.test(lab), off = /postpon|cancel|abandon/i.test(e.status + " " + lab);
+      const state = off ? "post" : e.status === "PreEvent" ? "pre" : e.status === "PostEvent" ? "post" : "in";
+      const base = parseInt(lab, 10) || 0;
+      const side = (t, ha) => ({ homeAway: ha, score: String(t.score == null ? 0 : t.score), team: { id: t.id, displayName: t.fullName, shortDisplayName: t.shortName || t.fullName } });
+      const details = [];
+      [e.home, e.away].forEach(t => (t.actions || []).forEach(a => (a.actions || []).forEach(x => {
+        const ty = (x.type || "").toLowerCase(), tl = (x.timeLabel && x.timeLabel.value) || "";
+        const goal = /goal|penalty/.test(ty) && !/miss|saved/.test(ty), red = /red/.test(ty) || a.actionType === "red-card";
+        if (!goal && !red) return;
+        details.push({ scoringPlay: goal, redCard: !goal && red, ownGoal: /own/.test(ty), penaltyKick: /pen/.test(ty),
+          clock: { displayValue: tl, value: mins(tl) * 60 }, team: { id: t.id }, athletesInvolved: [{ shortName: a.playerName || "" }] });
+      })));
+      events.push({ id: e.id, date: e.startDateTime, competitions: [{
+        competitors: [side(e.home, "home"), side(e.away, "away")], details,
+        status: { clock: mins(lab) * 60, period: state === "pre" ? 0 : (ht || base <= 45) ? 1 : 2,
+          type: { state, completed: state === "post" && !off,
+            name: off ? "STATUS_POSTPONED" : ht ? "STATUS_HALFTIME" : state === "post" ? "STATUS_FULL_TIME" : state === "pre" ? "STATUS_SCHEDULED" : "STATUS_IN_PROGRESS",
+            description: off ? "Postponed" : ht ? "Halftime" : state === "post" ? "Full Time" : state === "pre" ? "Scheduled" : "In Progress",
+            shortDetail: off ? "Off" : ht ? "HT" : state === "post" ? "FT" : lab } } }] });
+    })));
+    return { events };
+  }
   async function fetchLeague(lg){
+    if (lg.startsWith("bbc:")) return fetchBBC(lg.slice(4));
     const day = cfg.date.replace(/-/g,"");
     const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${day}`, {cache:"no-store"});
     if (!r.ok) throw new Error(lg);
@@ -648,7 +681,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     commAt = Date.now();
     await Promise.allSettled(cfg.picks.map(async (p, i) => {
       const m = results[i];
-      if (!p.event || !m) return;
+      if (!p.event || !m || String(p.league).startsWith("bbc:")) return;
       if (!(m.state === "in" || (m.state === "post" && !COMM[p.event]))) return;
       const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${p.league}/summary?event=${p.event}`, {cache:"no-store"});
       if (!r.ok) return;

@@ -33,9 +33,9 @@
       "who": "Browns",
       "team": "Truro City",
       "odds": "13/20",
-      "ko": "7:45pm",
-      "away": true,
-      "opponent": "Maidenhead Utd"
+      "league": "bbc:national-league-south",
+      "event": "s-a7zm113f6c8wg7rcitf0odc0k",
+      "espnTeam": "Truro City"
     },
     {
       "who": "Coxy",
