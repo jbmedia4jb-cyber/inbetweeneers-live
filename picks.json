@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-12",
   "accaPage": "https://claude.ai/artifact/EmE4QdFYEC6DfJrWAN7QBd",
   "stake": 40,
   "season": {
@@ -14,44 +14,45 @@
   },
   "picks": [
     {
+      "who": "Poisky",
+      "team": "Brentford",
+      "odds": "6/5",
+      "league": "eng.1",
+      "event": "401879206",
+      "espnTeam": "Brentford"
+    },
+    {
       "who": "Blacky",
-      "team": "Wolves",
-      "odds": "11/10",
-      "league": "eng.2",
-      "event": "401880109",
-      "espnTeam": "Wolverhampton Wanderers"
+      "team": "Newcastle United",
+      "odds": "1/1",
+      "league": "eng.1",
+      "event": "401878744",
+      "espnTeam": "Newcastle United"
     },
     {
       "who": "JT",
-      "team": "Manchester United",
-      "odds": "1/1",
-      "league": "uefa.champions",
-      "event": "401915371",
-      "espnTeam": "Manchester United"
+      "team": "Leeds United",
+      "odds": "4/5",
+      "dc": true,
+      "league": "eng.1",
+      "event": "401878743",
+      "espnTeam": "Leeds United"
     },
     {
       "who": "Browns",
-      "team": "Truro City",
-      "odds": "13/20",
-      "league": "bbc:national-league-south",
-      "event": "s-a7zm113f6c8wg7rcitf0odc0k",
-      "espnTeam": "Truro City"
+      "team": "Hereford",
+      "odds": "3/5",
+      "league": "bbc:national-league-north",
+      "event": "s-333rjk133fuywcdr30hetvlzo",
+      "espnTeam": "Hereford"
     },
     {
       "who": "Coxy",
-      "team": "Swansea City",
-      "odds": "3/5",
-      "league": "eng.2",
-      "event": "401880108",
-      "espnTeam": "Swansea City"
-    },
-    {
-      "who": "Poisky",
-      "team": "West Brom",
-      "odds": "4/7",
-      "league": "eng.2",
-      "event": "401880107",
-      "espnTeam": "West Bromwich Albion"
+      "team": "Oxford United",
+      "odds": "8/15",
+      "league": "eng.3",
+      "event": "401880064",
+      "espnTeam": "Oxford United"
     }
   ]
 }
