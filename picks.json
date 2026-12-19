@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-19",
   "accaPage": "https://claude.ai/artifact/EmE4QdFYEC6DfJrWAN7QBd",
-  "stake": 40,
+  "stake": 35,
   "season": {
     "note": "Season losses up to and including Sat 12 Dec",
     "losses": {
@@ -15,44 +15,43 @@
   "picks": [
     {
       "who": "Poisky",
-      "team": "Brentford",
-      "odds": "6/5",
-      "league": "eng.1",
-      "event": "401879206",
-      "espnTeam": "Brentford"
+      "team": "Tranmere Rovers",
+      "odds": "7/5",
+      "league": "eng.4",
+      "event": "401881207",
+      "espnTeam": "Tranmere Rovers"
+    },
+    {
+      "who": "Coxy",
+      "team": "Walsall",
+      "odds": "10/11",
+      "league": "eng.4",
+      "event": "401881206",
+      "espnTeam": "Walsall"
     },
     {
       "who": "Blacky",
-      "team": "Newcastle United",
-      "odds": "1/1",
-      "league": "eng.1",
-      "event": "401878744",
-      "espnTeam": "Newcastle United"
+      "team": "Oxford United",
+      "odds": "9/10",
+      "league": "eng.3",
+      "event": "401880061",
+      "espnTeam": "Oxford United"
     },
     {
       "who": "JT",
       "team": "Leeds United",
-      "odds": "4/5",
-      "dc": true,
+      "odds": "17/20",
       "league": "eng.1",
-      "event": "401878743",
+      "event": "401879201",
       "espnTeam": "Leeds United"
     },
     {
       "who": "Browns",
-      "team": "Hereford",
-      "odds": "3/5",
-      "league": "bbc:national-league-north",
-      "event": "s-333rjk133fuywcdr30hetvlzo",
-      "espnTeam": "Hereford"
-    },
-    {
-      "who": "Coxy",
-      "team": "Oxford United",
-      "odds": "8/15",
-      "league": "eng.3",
-      "event": "401880064",
-      "espnTeam": "Oxford United"
+      "team": "Ebbsfleet United",
+      "odds": "8/13",
+      "league": "bbc:national-league-south",
+      "event": "ebbsfleet-2026-12-19",
+      "espnTeam": "Ebbsfleet United"
     }
   ]
 }

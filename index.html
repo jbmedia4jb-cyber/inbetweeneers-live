@@ -1085,7 +1085,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       try { renderOthers(boards); } catch(_){}
       const results = cfg.picks.map(p => {
         if (!p.event) return null;
-        const ev = (boards[p.league].events||[]).find(e => String(e.id) === String(p.event));
+        const evs = boards[p.league].events || [];
+        // Match by event id; if the id isn't in the feed, fall back to the exact team name.
+        const ev = evs.find(e => String(e.id) === String(p.event)) || evs.find(e => e.competitions[0].competitors.some(x => [x.team.displayName, x.team.shortDisplayName].includes(p.espnTeam)));
         const r = ev ? readEvent(ev, p) : null;
         if (r && p.dc) r.dc = true; // double chance: a draw wins too
         return r;
