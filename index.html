@@ -215,7 +215,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .ret .amt{font:800 24px/1.1 var(--body);font-variant-numeric:tabular-nums;color:var(--ink)}
 .ret .amt small{font:600 13px var(--body);color:var(--grey);margin-right:4px}
 .ret .r2{font-size:12.5px;color:var(--grey)}
-.ret .r2 b{color:var(--ink)}
+.ret .r2 b{color:var(--ink)} .ret .src{margin-top:4px;line-height:1.45}
 /* Acca chance meter */
 .chance{display:grid;gap:5px;border-radius:6px;padding:9px 12px;background:#f3f5fb}
 .chance[hidden]{display:none}
@@ -913,12 +913,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     const stake = +cfg.stake; const el = $("ret");
     if (!stake){ el.hidden = true; return; }
     let mult = 1, ok = true;
-    const notWinning = [];
+    const notWinning = [], prices = [];
     cfg.picks.forEach((p, i) => {
       const m = results[i];
       if (m && m.state === "void") return;           // void legs drop out of the acca
       const d = decOdds(p.odds); if (!d){ ok = false; return; }
-      mult *= d;
+      mult *= d; prices.push(d);
       if (m && (m.state === "in" || m.state === "post") && moodOf(m) !== "win") notWinning.push(p.who);
     });
     if (!ok){ el.hidden = true; return; }
@@ -930,7 +930,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     else if (s.started){ cls += " on"; lbl = "On course for"; line = "Every pick winning right now"; }
     else line = `${cfg.picks.length}-fold at ${(mult - 1).toFixed(2)}/1`;
     el.hidden = false; el.className = cls;
-    setHTML(el, `<div class="r1"><span class="lbl">${lbl}</span><span class="amt" id="amt">${money(retShown ?? total)}</span></div>${line ? `<div class="r2">${line}</div>` : ""}`);
+    setHTML(el, `<div class="r1"><span class="lbl">${lbl}</span><span class="amt" id="amt">${money(retShown ?? total)}</span></div>${line ? `<div class="r2">${line}</div>` : ""}${cfg.oddsChecked ? `<div class="r2 src"><b>Price:</b> bet365 win odds, read on Oddschecker at ${esc(cfg.oddsChecked)}. <b>Sum:</b> ${[...prices].sort((a, b) => b - a).map(d => d.toFixed(2)).join(" × ")} = ${mult.toFixed(2)}, then × £${stake} stake (exact odds used, stake included). The bet slip has the final say.</div>` : ""}`);
     // Count the amount up or down when it changes (e.g. a void leg).
     const a = $("amt"), from = retShown ?? total; retShown = total;
     if (from !== total && !reduce){
