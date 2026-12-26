@@ -344,13 +344,45 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   @keyframes slideIn{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
   @keyframes tint{0%,100%{background:transparent}30%,70%{background:#ffe9e7}}
 }
+/* Boxing Day look: only on when picks.json has "theme":"boxing-day" (so next week goes back to blue by itself) */
+.snow,.xmas{display:none}
+.boxing{--studio:#2b050c;--blue:#17684a;--blue2:#0f4f38;--blue3:#0a3a29;--soft:#bfe3d1;--ink:#10261d;--grey:#5b6a63;--orange:#c8142a;--win:#5cf2a0}
+.boxing body{background:radial-gradient(ellipse 90% 45% at 50% 0%,rgba(255,196,120,.28),transparent 70%),linear-gradient(180deg,#a3142a 0%,#6d0c1c 45%,var(--studio) 100%);background-color:var(--studio)}
+.boxing .tl .mk{box-shadow:0 0 0 2px #0f4f38}
+.boxing .clock{position:relative;padding-top:34px}
+.boxing .clock::before,.boxing .clock::after{content:"";position:absolute;left:0;right:0;top:0;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 24' width='160' height='24'%3E%3Cpath d='M0 3Q40 15 80 3Q120 15 160 3' fill='none' stroke='%2324483a' stroke-width='1.3'/%3E%3Cellipse cx='16' cy='13' rx='3.4' ry='5' fill='%23e0182d'/%3E%3Crect x='14' y='6' width='4' height='3' fill='%2324483a'/%3E%3Cellipse cx='64' cy='13' rx='3.4' ry='5' fill='%231c9a5b'/%3E%3Crect x='62' y='6' width='4' height='3' fill='%2324483a'/%3E%3Cellipse cx='110' cy='14' rx='3.4' ry='5' fill='%23f2b01e'/%3E%3Crect x='108' y='7' width='4' height='3' fill='%2324483a'/%3E%3C/svg%3E") 0 0/160px 24px repeat-x;pointer-events:none}
+.boxing .clock::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 24' width='160' height='24'%3E%3Cellipse cx='40' cy='15' rx='3.4' ry='5' fill='%23f2b01e'/%3E%3Crect x='38' y='8' width='4' height='3' fill='%2324483a'/%3E%3Cellipse cx='88' cy='11' rx='3.4' ry='5' fill='%232f7de0'/%3E%3Crect x='86' y='4' width='4' height='3' fill='%2324483a'/%3E%3Cellipse cx='138' cy='13' rx='3.4' ry='5' fill='%23e0182d'/%3E%3Crect x='136' y='6' width='4' height='3' fill='%2324483a'/%3E%3C/svg%3E")}
+.boxing .xmas{display:inline}
+.boxing .glg{margin-bottom:5px}
+@media (max-width:640px){ .boxing .nmn{display:none} }
+.boxing .panel{position:relative;padding-top:16px}
+.boxing .panel::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 18' width='160' height='18'%3E%3Cpath d='M0 0h160v6c-6 0-7 5-13 5s-7-4-13-4-8 10-15 10-8-9-15-9-7 4-13 4-8-5-14-5-7 9-14 9-8-8-15-8-7 3-13 3-7-4-12-4-7 6-12 6-6-7-11-7z' fill='%23fff'/%3E%3C/svg%3E") 0 0/160px 18px repeat-x;pointer-events:none}
+.boxing .side{border-top:7px solid transparent;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(135deg,#c8142a 0 9px,#fff 9px 18px) border-box}
+.boxing .lights{padding-top:9px}
+.boxing .bulb,.boxing .gh{position:relative}
+.boxing .bulb::after,.boxing .gh::before,.boxing .pop::before{content:"";position:absolute;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cpath d='M5 22C7 9 17 1 27 4c6 2 9 7 9 13l-4 1c-1-4-3-6-5-6 3 3 4 7 4 10z' fill='%23d3162b'/%3E%3Cpath d='M27 12c3 3 4 7 4 10h-5c1-4 1-7 1-10z' fill='%239d0d1e'/%3E%3Crect x='2' y='20' width='32' height='7' rx='3.5' fill='%23fff'/%3E%3Ccircle cx='35' cy='18.5' r='4' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;z-index:1}
+.boxing .bulb::after{width:33px;height:23px;left:2px;top:-13px;transform:rotate(-6deg)}
+.boxing .gh::before{width:20px;height:14px;left:1px;top:-8px}
+.boxing .pop::before{width:76px;height:53px;left:3px;bottom:62px;transform:rotate(-6deg)}
+.boxing .snow{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;opacity:.6}
+@media (min-width:1100px){ .boxing .panel{padding-top:28px} .boxing .panel .game{padding-top:16px} }
+@media (prefers-reduced-motion:no-preference){
+  .boxing .clock::before{animation:twk 2.4s ease-in-out infinite} .boxing .clock::after{animation:twk 2.4s 1.2s ease-in-out infinite}
+  @keyframes twk{50%{opacity:.45}}
+  .boxing .game.live.win .gh::before{animation:bob 1.8s ease-in-out infinite} .boxing .game.live.lose .gh::before{animation:nervous 2.4s ease-in-out infinite}
+}
 </style>
+<script>
+// Boxing Day itself: switch the colours on before the page draws, so it doesn't flash blue first.
+if (new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}) === "2026-12-26") document.documentElement.classList.add("boxing");
+</script>
 </head>
 <body>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
 <div class="wrap intro" id="wrap">
  <div class="main">
   <section class="clock reveal" id="hud" aria-live="polite">
-    <div class="c1"><span class="time" id="time"></span><span class="right"><button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Goal sound off: tap to turn on" title="Goal sound: tap to turn on">🔇</button><span class="badge"><span class="ld" aria-hidden="true"></span><b>Inbetweeneers</b></span></span></div>
+    <div class="c1"><span class="time" id="time"></span><span class="right"><button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Goal sound off: tap to turn on" title="Goal sound: tap to turn on">🔇</button><span class="badge"><span class="ld" aria-hidden="true"></span><b><span class="nmn">Inbetweeneers </span><span class="xmas">Boxing Day</span></b></span></span></div>
     <div class="c2"><span id="date"></span><span id="updated"></span></div>
     <ul class="lights" id="lights" aria-label="Acca tracker"></ul>
     <div class="ret" id="ret" hidden></div>
@@ -387,6 +419,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let xmas = false;
   let cfg = null, lastOk = 0, prev = {}, firstPaint = true, tickerSig = "", koAt = 0;
   const G = {}, seenGoals = new Set();
 
@@ -411,6 +444,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     const r = await fetch("picks.json?ts="+Date.now(), {cache:"no-store"});
     if (!r.ok) throw new Error("picks");
     cfg = await r.json();
+    xmas = cfg.theme === "boxing-day";
+    document.documentElement.classList.toggle("boxing", xmas);
+    document.querySelector('meta[name="theme-color"]').content = xmas ? "#a3142a" : "#0b2382";
+    if (xmas) letItSnow();
     $("date").textContent = ukDate(cfg.date);
     if (cfg.accaPage && /^https:\/\/claude\.ai\//.test(cfg.accaPage)) $("accaLink").href = cfg.accaPage;
     const todayUK = new Date().toLocaleDateString("en-CA", {timeZone:"Europe/London"});
@@ -972,6 +1009,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     if (soundOn){ ensureAC(); roar(true, 0.35); }   // quiet preview so you know it works
   });
 
+  // ---- Boxing Day snow: small and faint so scores stay readable; stops when the tab is hidden or motion is turned off ----
+  function letItSnow(){
+    if (reduce || letItSnow.on) return; letItSnow.on = true;
+    const c = $("snow"), x = c.getContext("2d"); let w, h, last = 0;
+    const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+    size(); addEventListener("resize", size);
+    const f = Array.from({length: Math.min(70, Math.round(innerWidth / 11))}, () => ({x: Math.random(), y: Math.random(), r: 0.8 + Math.random() * 1.8, v: 14 + Math.random() * 26, p: Math.random() * 6.3}));
+    const draw = t => {
+      requestAnimationFrame(draw);
+      if (t - last < 32) return;
+      const dt = Math.min(0.1, (t - last) / 1000); last = t;
+      x.clearRect(0, 0, w, h); x.fillStyle = "#fff"; x.beginPath();
+      f.forEach(k => { k.y += k.v * dt / h; if (k.y > 1.02){ k.y = -0.02; k.x = Math.random(); }
+        const px = k.x * w + Math.sin(t / 1600 + k.p) * 9, py = k.y * h; x.moveTo(px + k.r, py); x.arc(px, py, k.r, 0, 6.3); });
+      x.fill();
+    };
+    requestAnimationFrame(draw);
+  }
+
   // ---- Face moments ----
   const popQueue = [], shownLosers = new Set(); let popping = false, landedShown = false;
   const listJoin = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " & " + a[a.length - 1];
@@ -979,14 +1035,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     if (popping || !popQueue.length) return;
     const x = popQueue.shift(), el = $("pop");
     el.className = "pop " + (x.ours ? "ours" : "against");
-    el.innerHTML = face(x.who) + `<span class="bub">${x.ours ? "Get in!" : "😬"}</span>`;
+    el.innerHTML = face(x.who) + `<span class="bub">${x.ours ? (xmas ? "Cracker!" : "Get in!") : (xmas ? "Bah humbug" : "😬")}</span>`;
     popping = true; void el.offsetWidth; el.classList.add("show");
     setTimeout(() => { el.classList.remove("show"); setTimeout(() => { popping = false; nextPop(); }, 550); }, 3200);
   }
   function showBanner(whos, won){
     const el = $("ftban");
     el.className = "ftban" + (won ? " won" : "");
-    el.innerHTML = `<div class="faces">${whos.map(w => face(w)).join("")}</div><div><b>${won ? "Acca landed!" : "Cheers, " + esc(listJoin(whos))}</b><span>${won ? "All five came in 🎉" : "That's the acca gone"}</span></div>`;
+    el.innerHTML = `<div class="faces">${whos.map(w => face(w)).join("")}</div><div><b>${won ? "Acca landed!" : "Cheers, " + esc(listJoin(whos))}</b><span>${won ? "All five came in 🎉" : xmas ? "Stuffed like a turkey. That's the acca gone" : "That's the acca gone"}</span></div>`;
     void el.offsetWidth; el.classList.add("show");
     clearTimeout(showBanner.t); showBanner.t = setTimeout(() => el.classList.remove("show"), 6000);
   }
