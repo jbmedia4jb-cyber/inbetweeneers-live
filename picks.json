@@ -1,8 +1,8 @@
 {
   "date": "2026-12-26",
   "accaPage": "https://claude.ai/artifact/EmE4QdFYEC6DfJrWAN7QBd",
-  "stake": 50,
-  "oddsChecked": "about 12:28pm on Saturday 26 December",
+  "stake": 25,
+  "oddsChecked": "about 11:11am on Saturday 26 December",
   "season": {
     "note": "Season losses up to and including Sat 19 Dec",
     "losses": {
@@ -17,7 +17,7 @@
     {
       "who": "Browns",
       "team": "Shrewsbury Town",
-      "odds": "111/100",
+      "odds": "21/20",
       "league": "eng.4",
       "event": "401880690",
       "espnTeam": "Shrewsbury Town"
@@ -33,7 +33,7 @@
     {
       "who": "Blacky",
       "team": "Southampton",
-      "odds": "47/50",
+      "odds": "17/20",
       "league": "eng.2",
       "event": "401880073",
       "espnTeam": "Southampton"
@@ -41,7 +41,7 @@
     {
       "who": "Poisky",
       "team": "Brighton",
-      "odds": "17/20",
+      "odds": "4/5",
       "league": "eng.1",
       "event": "401878734",
       "espnTeam": "Brighton & Hove Albion"
@@ -49,10 +49,14 @@
     {
       "who": "JT",
       "team": "Oxford United",
-      "odds": "41/50",
+      "odds": "3/4",
       "league": "eng.3",
       "event": "401880040",
       "espnTeam": "Oxford United"
     }
-  ]
+  ],
+  "slip": {
+    "ret": 582.38,
+    "at": "12:24pm on Saturday 26 December"
+  }
 }

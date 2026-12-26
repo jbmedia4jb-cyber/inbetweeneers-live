@@ -922,7 +922,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
       if (m && (m.state === "in" || m.state === "post") && moodOf(m) !== "win") notWinning.push(p.who);
     });
     if (!ok){ el.hidden = true; return; }
-    const total = Math.round(stake * mult * 100) / 100;
+    const total = cfg.slip && prices.length === cfg.picks.length ? +cfg.slip.ret : Math.round(stake * mult * 100) / 100;
     let cls = "ret", lbl = `£${stake} returns`, line = "";
     if (s.lostFinal){ cls += " dead"; lbl = "Would have paid"; line = "Acca's gone 😩"; }
     else if (s.tracked && s.finished === s.tracked && s.allWin){ cls += " landed"; lbl = `£${stake} returned`; line = "Acca landed! 🎉"; }
@@ -930,7 +930,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
     else if (s.started){ cls += " on"; lbl = "On course for"; line = "Every pick winning right now"; }
     else line = `${cfg.picks.length}-fold at ${(mult - 1).toFixed(2)}/1`;
     el.hidden = false; el.className = cls;
-    setHTML(el, `<div class="r1"><span class="lbl">${lbl}</span><span class="amt" id="amt">${money(retShown ?? total)}</span></div>${line ? `<div class="r2">${line}</div>` : ""}${cfg.oddsChecked ? `<div class="r2 src"><b>Price:</b> bet365 win odds, read on Oddschecker at ${esc(cfg.oddsChecked)}. <b>Sum:</b> ${[...prices].sort((a, b) => b - a).map(d => d.toFixed(2)).join(" × ")} = ${mult.toFixed(2)}, then × £${stake} stake (exact odds used, stake included). The bet slip has the final say.</div>` : ""}`);
+    setHTML(el, `<div class="r1"><span class="lbl">${lbl}</span><span class="amt" id="amt">${money(retShown ?? total)}</span></div>${line ? `<div class="r2">${line}</div>` : ""}${cfg.oddsChecked ? `<div class="r2 src"><b>Price:</b> ${cfg.slip ? `our bet365 bet slip, placed at ${esc(cfg.slip.at)}` : `bet365 win odds, read on Oddschecker at ${esc(cfg.oddsChecked)}`}. <b>Sum:</b> ${[...prices].sort((a, b) => b - a).map(d => d.toFixed(2)).join(" × ")} = ${mult.toFixed(2)}, then × £${stake} stake (exact odds used, stake included). The bet slip has the final say.</div>` : ""}`);
     // Count the amount up or down when it changes (e.g. a void leg).
     const a = $("amt"), from = retShown ?? total; retShown = total;
     if (from !== total && !reduce){
