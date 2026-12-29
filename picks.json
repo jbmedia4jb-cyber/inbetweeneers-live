@@ -13,6 +13,14 @@
   },
   "picks": [
     {
+      "who": "Poisky",
+      "team": "Salford City",
+      "odds": "2.05",
+      "league": "eng.4",
+      "event": "401880680",
+      "espnTeam": "Salford City"
+    },
+    {
       "who": "Blacky",
       "team": "Accrington Stanley",
       "odds": "1.90",
@@ -21,36 +29,28 @@
       "espnTeam": "Accrington Stanley"
     },
     {
-      "who": "Poisky",
-      "team": "Salford City",
-      "odds": "1.85",
-      "league": "eng.4",
-      "event": "401880680",
-      "espnTeam": "Salford City"
-    },
-    {
-      "who": "Coxy",
-      "team": "Bradford City",
-      "odds": "1.85",
-      "league": "eng.3",
-      "event": "401880035",
-      "espnTeam": "Bradford City"
-    },
-    {
-      "who": "JT",
-      "team": "Leeds United",
-      "odds": "1.83",
-      "league": "eng.1",
-      "event": "401879190",
-      "espnTeam": "Leeds United"
-    },
-    {
       "who": "Browns",
       "team": "Port Vale",
       "odds": "1.75",
       "league": "eng.4",
       "event": "401880681",
       "espnTeam": "Port Vale"
+    },
+    {
+      "who": "JT",
+      "team": "Leeds United",
+      "odds": "1.73",
+      "league": "eng.1",
+      "event": "401879190",
+      "espnTeam": "Leeds United"
+    },
+    {
+      "who": "Coxy",
+      "team": "Middlesbrough",
+      "odds": "1.38",
+      "league": "eng.2",
+      "event": "401879673",
+      "espnTeam": "Middlesbrough"
     }
   ]
 }
