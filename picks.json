@@ -15,7 +15,7 @@
     {
       "who": "Blacky",
       "team": "Accrington Stanley",
-      "odds": "1.91",
+      "odds": "1.90",
       "league": "eng.4",
       "event": "401880688",
       "espnTeam": "Accrington Stanley"
@@ -27,6 +27,14 @@
       "league": "eng.4",
       "event": "401880680",
       "espnTeam": "Salford City"
+    },
+    {
+      "who": "Coxy",
+      "team": "Bradford City",
+      "odds": "1.85",
+      "league": "eng.3",
+      "event": "401880035",
+      "espnTeam": "Bradford City"
     },
     {
       "who": "JT",
@@ -43,14 +51,6 @@
       "league": "eng.4",
       "event": "401880681",
       "espnTeam": "Port Vale"
-    },
-    {
-      "who": "Coxy",
-      "team": "Middlesbrough",
-      "odds": "1.42",
-      "league": "eng.2",
-      "event": "401879673",
-      "espnTeam": "Middlesbrough"
     }
   ]
 }
