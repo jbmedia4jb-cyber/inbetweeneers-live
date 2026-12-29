@@ -467,13 +467,13 @@ if (new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}) === "2026-
       const head = `<div class="league">${lgName}</div>`;
       return head + `<ul class="games">` + groups[k].map(i => {
         const p = cfg.picks[i], d = `--d:${160 + (n++)*90}ms`;
-        if (!p.event) return `<li class="game reveal" style="${d}"><div class="glg">${lgName}</div><div class="gh">${face(p.who)}<span class="who">${esc(p.who)}</span><span class="odds">${esc(p.odds||"")}${p.dc?" · win or draw":""}</span><span class="sp"></span><span class="st">${esc(p.ko||"")}</span></div>
+        if (!p.event) return `<li class="game reveal" style="${d}"><div class="glg">${lgName}</div><div class="gh">${face(p.who)}<span class="who">${esc(p.who)}</span><span class="odds">${esc(p.odds||"")}${p.dc?" · win or draw":p.paid?" · paid at 2 up":""}</span><span class="sp"></span><span class="st">${esc(p.ko||"")}</span></div>
           <div class="row ours"><span class="nm">${esc(p.team)}</span><span class="box"></span></div>
           <div class="row"><span class="nm">${p.away?"at ":"v "}${esc(p.opponent||"")}</span><span class="box"></span></div>
           ${p.fs?`<div class="fs">Not in the live feed. <a href="${esc(p.fs)}" target="_blank" rel="noopener">Flashscore ↗</a></div>`:""}</li>`;
         return `<li class="game reveal" data-k="${esc(p.event)}" style="${d}">
           <div class="glg">${lgName}</div>
-          <div class="gh">${face(p.who)}<span class="who">${esc(p.who)}</span><span class="odds">${esc(p.odds||"")}${p.dc?" · win or draw":""}</span><span class="sp"></span><span class="stw"><span class="st">–</span></span></div>
+          <div class="gh">${face(p.who)}<span class="who">${esc(p.who)}</span><span class="odds">${esc(p.odds||"")}${p.dc?" · win or draw":p.paid?" · paid at 2 up":""}</span><span class="sp"></span><span class="stw"><span class="st">–</span></span></div>
           <div class="row"><span class="nm">${esc(p.team)}</span><span class="box"></span></div><div class="scorers"></div>
           <div class="row"><span class="nm"></span><span class="box"></span></div><div class="scorers"></div>
           <div class="tl" hidden><span class="trk"></span><span class="fil"></span><span class="htm"></span></div>
@@ -659,7 +659,7 @@ if (new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}) === "2026-
     const fixed = /\+/.test(m.detail) || !m.clockSecs ? 1 : 0;
     return `<span class="st live"><i class="ld" aria-hidden="true"></i><span class="clk" data-secs="${m.clockSecs}" data-period="${m.period}" data-fixed="${fixed}">${esc(m.detail)}</span></span>`;
   }
-  const moodOf = m => !m || m.state === "pre" ? "" : m.state === "void" ? "void" : m.us > m.them ? "win" : m.us === m.them ? (m.dc ? "win" : "draw") : "lose";
+  const moodOf = m => !m || m.state === "pre" ? "" : m.state === "void" ? "void" : m.paid ? "win" : m.us > m.them ? "win" : m.us === m.them ? (m.dc ? "win" : "draw") : "lose";
   const surname = n => String(n||"").replace(/^[A-Z]\.\s*/,"");
   const minute = c => String(c||"").replace(/'/g,"");
   const goalLabel = g => `${esc(surname(g.name) || "Goal")} ${esc(minute(g.clock))}${g.pen?" pen":""}${g.og?" og":""}`;
@@ -1145,6 +1145,7 @@ if (new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"}) === "2026-
         // Match by event id; if the id isn't in the feed, fall back to the exact team name.
         const ev = evs.find(e => String(e.id) === String(p.event)) || evs.find(e => e.competitions[0].competitors.some(x => [x.team.displayName, x.team.shortDisplayName].includes(p.espnTeam)));
         const r = ev ? readEvent(ev, p) : null;
+        if (r && p.paid) r.paid = true; // bookie paid out early (2 goals up): counts as won whatever the final score
         if (r && p.dc) r.dc = true; // double chance: a draw wins too
         return r;
       });

@@ -26,7 +26,8 @@
       "odds": "1.90",
       "league": "eng.4",
       "event": "401880688",
-      "espnTeam": "Accrington Stanley"
+      "espnTeam": "Accrington Stanley",
+      "paid": true
     },
     {
       "who": "Browns",
