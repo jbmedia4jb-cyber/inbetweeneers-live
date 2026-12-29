@@ -1,63 +1,56 @@
 {
-  "date": "2026-12-26",
-  "theme": "boxing-day",
+  "date": "2026-12-29",
   "accaPage": "https://claude.ai/artifact/EmE4QdFYEC6DfJrWAN7QBd",
-  "stake": 25,
-  "oddsChecked": "about 11:11am on Saturday 26 December",
   "season": {
-    "note": "Season losses up to and including Sat 19 Dec",
+    "note": "Season losses up to and including Sat 26 Dec",
     "losses": {
-      "JT": 13,
+      "JT": 14,
       "Coxy": 11,
-      "Browns": 10,
+      "Browns": 11,
       "Poisky": 10,
-      "Blacky": 9
+      "Blacky": 10
     }
   },
   "picks": [
     {
-      "who": "Browns",
-      "team": "Shrewsbury Town",
-      "odds": "21/20",
-      "league": "eng.4",
-      "event": "401880690",
-      "espnTeam": "Shrewsbury Town"
-    },
-    {
-      "who": "Coxy",
-      "team": "Yeovil Town",
-      "odds": "19/20",
-      "league": "eng.5",
-      "event": "401889125",
-      "espnTeam": "Yeovil Town"
-    },
-    {
       "who": "Blacky",
-      "team": "Southampton",
-      "odds": "17/20",
-      "league": "eng.2",
-      "event": "401880073",
-      "espnTeam": "Southampton"
+      "team": "Accrington Stanley",
+      "odds": "1.91",
+      "league": "eng.4",
+      "event": "401880688",
+      "espnTeam": "Accrington Stanley"
     },
     {
       "who": "Poisky",
-      "team": "Brighton",
-      "odds": "4/5",
-      "league": "eng.1",
-      "event": "401878734",
-      "espnTeam": "Brighton & Hove Albion"
+      "team": "Salford City",
+      "odds": "1.85",
+      "league": "eng.4",
+      "event": "401880680",
+      "espnTeam": "Salford City"
     },
     {
       "who": "JT",
-      "team": "Oxford United",
-      "odds": "3/4",
-      "league": "eng.3",
-      "event": "401880040",
-      "espnTeam": "Oxford United"
+      "team": "Leeds United",
+      "odds": "1.83",
+      "league": "eng.1",
+      "event": "401879190",
+      "espnTeam": "Leeds United"
+    },
+    {
+      "who": "Browns",
+      "team": "Port Vale",
+      "odds": "1.75",
+      "league": "eng.4",
+      "event": "401880681",
+      "espnTeam": "Port Vale"
+    },
+    {
+      "who": "Coxy",
+      "team": "Middlesbrough",
+      "odds": "1.42",
+      "league": "eng.2",
+      "event": "401879673",
+      "espnTeam": "Middlesbrough"
     }
-  ],
-  "slip": {
-    "ret": 582.38,
-    "at": "12:24pm on Saturday 26 December"
-  }
+  ]
 }
