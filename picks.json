@@ -1,57 +1,56 @@
 {
-  "date": "2026-12-29",
+  "date": "2027-01-01",
   "accaPage": "https://claude.ai/artifact/EmE4QdFYEC6DfJrWAN7QBd",
   "season": {
-    "note": "Season losses up to and including Sat 26 Dec",
+    "note": "Season losses up to and including Tue 29 Dec",
     "losses": {
       "JT": 14,
       "Coxy": 11,
       "Browns": 11,
-      "Poisky": 10,
+      "Poisky": 11,
       "Blacky": 10
     }
   },
   "picks": [
     {
-      "who": "Poisky",
-      "team": "Salford City",
-      "odds": "2.05",
+      "who": "Blacky",
+      "team": "Barnet",
+      "odds": "2.35",
       "league": "eng.4",
-      "event": "401880680",
-      "espnTeam": "Salford City"
+      "event": "401880671",
+      "espnTeam": "Barnet"
     },
     {
-      "who": "Blacky",
-      "team": "Accrington Stanley",
-      "odds": "1.90",
-      "league": "eng.4",
-      "event": "401880688",
-      "espnTeam": "Accrington Stanley",
-      "paid": true
+      "who": "Poisky",
+      "team": "Doncaster Rovers",
+      "odds": "2.05",
+      "league": "eng.3",
+      "event": "401880023",
+      "espnTeam": "Doncaster Rovers"
     },
     {
       "who": "Browns",
-      "team": "Port Vale",
-      "odds": "1.75",
+      "team": "Chesterfield",
+      "odds": "1.70",
       "league": "eng.4",
-      "event": "401880681",
-      "espnTeam": "Port Vale"
-    },
-    {
-      "who": "JT",
-      "team": "Leeds United",
-      "odds": "1.73",
-      "league": "eng.1",
-      "event": "401879190",
-      "espnTeam": "Leeds United"
+      "event": "401880668",
+      "espnTeam": "Chesterfield"
     },
     {
       "who": "Coxy",
-      "team": "Middlesbrough",
-      "odds": "1.38",
+      "team": "Norwich City",
+      "odds": "1.70",
       "league": "eng.2",
-      "event": "401879673",
-      "espnTeam": "Middlesbrough"
+      "event": "401879659",
+      "espnTeam": "Norwich City"
+    },
+    {
+      "who": "JT",
+      "team": "West Ham United",
+      "odds": "1.65",
+      "league": "eng.2",
+      "event": "401879664",
+      "espnTeam": "West Ham United"
     }
   ]
 }
