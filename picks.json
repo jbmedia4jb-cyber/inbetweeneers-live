@@ -13,20 +13,20 @@
   },
   "picks": [
     {
-      "who": "Blacky",
-      "team": "Barnet",
-      "odds": "2.35",
-      "league": "eng.4",
-      "event": "401880671",
-      "espnTeam": "Barnet"
-    },
-    {
       "who": "Poisky",
       "team": "Doncaster Rovers",
       "odds": "2.05",
       "league": "eng.3",
       "event": "401880023",
       "espnTeam": "Doncaster Rovers"
+    },
+    {
+      "who": "Blacky",
+      "team": "Reading",
+      "odds": "1.90",
+      "league": "eng.3",
+      "event": "401880018",
+      "espnTeam": "Reading"
     },
     {
       "who": "Browns",
